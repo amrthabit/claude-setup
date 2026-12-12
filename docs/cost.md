@@ -100,6 +100,19 @@ Haiku jumps between 10% and 20% because its price is 5x above 100K tokens of pro
 the meter weighs models by their API price ratio (Haiku 1/20 of Sonnet, Fable 4x); only the overall mix was
 measured.
 
+### Which range
+
+There is no one right context range; it depends on how the work comes:
+
+- One-shot work (a question, a small fix, then done): start fresh each time and stay low, about 5-15%. Every
+  turn is cheap and nothing from an old task leaks into the new one.
+- Long-running task sessions (one piece of work over many turns, deploys and checks included): a warm session
+  pays. Below ~30% the agent is still learning the task; ~30-50% it knows the code and the decisions and takes
+  the fewest turns per result; past ~50% each turn costs noticeably more (see the table above) and old context
+  starts to crowd the new, so it writes its handoff and the next session starts fresh.
+
+Pick the range from your own work, write it in the rules file, and let the statusline show where you are.
+
 ### Sessions per week
 
 A good session: the start (rules, primer, brief) brings it to about 10%, it works from 10% to 30%, then it writes
